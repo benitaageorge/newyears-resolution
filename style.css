@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #242424;
+    padding: 20px;
+}
+
+/* Main board */
+.board {
+    background-color: #FFF1A8;
+    min-height: 90vh;
+    padding: 40px;
+    position: relative;
+}
+
+/* Heading */
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 45px;
+    letter-spacing: 5px;
+}
+
+.heading h1 span:nth-child(5n+1) {
+    color: #7955D9;
+}
+
+.heading h1 span:nth-child(5n+2) {
+    color: #A5B82B;
+}
+
+.heading h1 span:nth-child(5n+3) {
+    color: #65A62B;
+}
+
+.heading h1 span:nth-child(5n+4) {
+    color: #E86C19;
+}
+
+.heading h1 span:nth-child(5n+5) {
+    color: #D0B52B;
+}
+
+.heading h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 45px;
+    color: #E65E0B;
+    letter-spacing: 8px;
+}
+
+/* Date and button */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0 40px;
+    flex-wrap: wrap;
+}
+
+.controls p {
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.add-btn {
+    background-color: #AFA0F4;
+    border: none;
+    padding: 8px 12px;
+    font-family: 'Patrick Hand', cursive;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background-color: #9580E8;
+}
+
+/* Notes layout */
+.notes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 30px;
+}
+
+/* Individual sticky note */
+.note {
+    width: 100%;
+    min-height: 125px;
+    padding: 20px 12px;
+    position: relative;
+    font-family: 'Short Stack', cursive;
+    font-size: 12px;
+}
+
+.pink {
+    background-color: #ECAAAA;
+}
+
+.green {
+    background-color: #A9E9A9;
+}
+
+.orange {
+    background-color: #F0A36C;
+}
+
+/* Name label */
+.name-tag {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background-color: #8ED8F0;
+    width: 75px;
+    padding: 4px;
+    text-align: center;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 14px;
+    transform: rotate(5deg);
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .notes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .board {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 450px) {
+    .notes {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 32px;
+    }
+}
