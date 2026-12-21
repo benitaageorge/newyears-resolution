@@ -1,13 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resolutions 2027</title>
     <link rel="stylesheet" href="style.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&family=Short+Stack&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Momo+Signature&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -17,46 +21,61 @@
         <!-- Heading -->
         <header class="heading">
             <h1>
-                <span>R</span><span>e</span><span>s</span><span>o</span><span>l</span><span>u</span><span>t</span><span>i</span><span>o</span><span>n</span><span>s</span>
+                <span>R</span><span>e</span><span>S</span><span>o</span><span>L</span><span>U</span><span>t</span><span>i</span><span>O</span><span>n</span><span>S</span>
             </h1>
-            <h2>2027</h2>
+            <h2>
+                <span>2</span><span>0</span><span>2</span><span>7</span>
+            </h2>
         </header>
 
         <section class="controls">
-            <p>Current date: <span id="currentDate">20 December 2026</span></p>
-            <button class="add-btn">Add your resolution</button>
+            <p class="currentDate">Current date: <span id="currentDate">20 December 2026</span></p>
+            <button class="add-btn" id="addBtn">Add your resolution</button>
         </section>
 
-        <section class="notes">
+        <section class="notes" id="notes">
 
-            <article class="note pink">
-                <div class="name-tag">Ben</div>
-                <p>My resolution this year is to...</p>
-            </article>
 
-            <article class="note green">
-                <div class="name-tag">Anita</div>
-                <p>My resolution this year is to...</p>
-            </article>
-
-            <article class="note orange">
-                <div class="name-tag">Anonymous</div>
-                <p>My resolution this year is to...</p>
-            </article>
-
-            <article class="note pink">
-                <div class="name-tag">Someone</div>
-                <p>My resolution this year is to...</p>
-            </article>
-
-            <article class="note pink">
-                <div class="name-tag">Alex</div>
-                <p>My resolution this year is to...</p>
-            </article>
 
         </section>
+
+        <div class="modal" id="resolutionModal">
+
+            <form id="resolutionForm" class="modal-content">
+
+                <h2>Pin your resolution!</h2>
+
+                <label for="userName">Your name</label>
+                <input type="text" id="userName" placeholder="Enter your name" maxlength="25" required>
+
+                <label for="resolutionText">Your resolution</label>
+                <textarea id="resolutionText" placeholder="My resolution this year is to..." maxlength="200"
+                    required></textarea>
+
+                <label for="noteColor">Resolution box colour</label>
+                <input type="color" id="noteColor" value="#EBAAAA">
+
+                <label for="nameColor">Name label colour</label>
+                <input type="color" id="nameColor" value="#8ED8F0">
+
+                <div class="form-buttons">
+                    <button type="button" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="pin-btn">
+                        pin it !
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
 
     </main>
+    <script src="script.js"></script>
 
 </body>
+
 </html>

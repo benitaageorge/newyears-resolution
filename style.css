@@ -1,106 +1,259 @@
+/* =====================================
+   1. GENERAL RESET
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Full website background */
 body {
-    background-color: #242424;
-    padding: 20px;
-}
-
-/* Main board */
-.board {
     background-color: #FFF1A8;
-    min-height: 90vh;
-    padding: 40px;
-    position: relative;
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
 }
 
-/* Heading */
+/* Full-screen resolution board */
+.board {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+/* =====================================
+   3. MAIN HEADING
+===================================== */
+.heading,
+.controls {
+    position: relative;
+    z-index: 3;
+}
+
 .heading {
     text-align: center;
     margin-bottom: 35px;
 }
 
 .heading h1 {
-    font-family: 'Patrick Hand', cursive;
-    font-size: 45px;
-    letter-spacing: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.3;
 }
 
+/* Individual letter styling */
+
+.heading h1 span {
+    display: inline-block;
+}
+
+/* Individual rotations */
+
+.heading h1 span:nth-child(1) {
+    transform: rotate(12deg);
+}
+
+.heading h1 span:nth-child(2) {
+    transform: rotate(-5deg);
+}
+
+.heading h1 span:nth-child(3) {
+    transform: rotate(8deg);
+}
+
+.heading h1 span:nth-child(4) {
+    transform: rotate(-4deg);
+}
+
+.heading h1 span:nth-child(5) {
+    transform: rotate(5deg);
+}
+
+.heading h1 span:nth-child(6) {
+    transform: rotate(-7deg);
+}
+
+.heading h1 span:nth-child(7) {
+    transform: rotate(6deg);
+}
+
+.heading h1 span:nth-child(8) {
+    transform: rotate(-5deg);
+}
+
+.heading h1 span:nth-child(9) {
+    transform: rotate(4deg);
+}
+
+.heading h1 span:nth-child(10) {
+    transform: rotate(-6deg);
+}
+
+.heading h1 span:nth-child(11) {
+    transform: rotate(7deg);
+}
+
+
+/* Heading letter colours */
+
 .heading h1 span:nth-child(5n+1) {
-    color: #7955D9;
+    color: #7554E8;
 }
 
 .heading h1 span:nth-child(5n+2) {
-    color: #A5B82B;
+    color: #A8B92B;
 }
 
 .heading h1 span:nth-child(5n+3) {
-    color: #65A62B;
+    color: #64A82C;
 }
 
 .heading h1 span:nth-child(5n+4) {
-    color: #E86C19;
+    color: #E96A18;
 }
 
 .heading h1 span:nth-child(5n+5) {
-    color: #D0B52B;
+    color: #D2B52A;
 }
+
+
+/* Year */
+
+/* Year heading */
 
 .heading h2 {
-    font-family: 'Permanent Marker', cursive;
-    font-size: 45px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.4;
     color: #E65E0B;
-    letter-spacing: 8px;
+
+    display: flex;
+    justify-content: center;
+    gap: 8px;
 }
 
-/* Date and button */
+/* Individual number rotations */
+
+.heading h2 span {
+    display: inline-block;
+}
+
+.heading h2 span:nth-child(1) {
+    transform: rotate(-8deg);
+}
+
+.heading h2 span:nth-child(2) {
+    transform: rotate(5deg);
+}
+
+.heading h2 span:nth-child(3) {
+    transform: rotate(-6deg);
+}
+
+.heading h2 span:nth-child(4) {
+    transform: rotate(8deg);
+}
+
+/* =====================================
+   4. DATE AND ADD BUTTON
+===================================== */
 .controls {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 15px;
-    margin: 30px 0 40px;
-    flex-wrap: wrap;
+
+    width: 100%;
+    margin: 45px auto 10px;
+    position: relative;
+    z-index: 10;
+}
+
+.currentDate {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
 }
 
 .controls p {
-    font-family: monospace;
-    font-weight: bold;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #000;
 }
 
 .add-btn {
     background-color: #AFA0F4;
     border: none;
-    padding: 8px 12px;
-    font-family: 'Patrick Hand', cursive;
+    padding: 5px 9px;
+    font-family: 'Momo Signature', cursive;
+    font-size: 11px;
+    color: #000;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .add-btn:hover {
-    background-color: #9580E8;
+    background-color: #9380E5;
 }
 
-/* Notes layout */
-.notes {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px 30px;
-}
 
-/* Individual sticky note */
-.note {
-    width: 100%;
-    min-height: 125px;
-    padding: 20px 12px;
+/* =====================================
+   5. RESOLUTION NOTES LAYOUT
+===================================== */
+
+
+.board {
     position: relative;
-    font-family: 'Short Stack', cursive;
-    font-size: 12px;
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
 }
+
+.notes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.note {
+    position: absolute;
+    width: 130px;
+    min-height: 115px;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px 10px 12px;
+
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.note.dragging {
+    cursor: grabbing;
+    z-index: 1000;
+}
+
+
+
+/* Sticky note colours */
 
 .pink {
-    background-color: #ECAAAA;
+    background-color: #EBAAAA;
 }
 
 .green {
@@ -111,37 +264,296 @@ body {
     background-color: #F0A36C;
 }
 
-/* Name label */
+
+/* =====================================
+   7. NAME LABELS
+===================================== */
+
 .name-tag {
     position: absolute;
-    top: -12px;
+    top: -10px;
     right: -12px;
-    background-color: #8ED8F0;
+
     width: 75px;
-    padding: 4px;
-    text-align: center;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 14px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Momo Signature', cursive;
+    font-weight: 400;
+    font-size: 13px;
+
     transform: rotate(5deg);
 }
 
-/* Responsive layout */
-@media (max-width: 700px) {
-    .notes {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* Resolution board layout */
 
-    .board {
-        padding: 25px;
+
+/* Free-position pinboard */
+
+.notes {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 250px);
+    overflow: visible;
+}
+
+/* Sticky notes */
+
+.note {
+    position: absolute;
+
+    width: 130px;
+    min-height: 100px;
+    height: auto;
+
+    padding: 18px 10px 12px;
+
+    font-family: 'Momo Signature', cursive;
+    font-size: 12px;
+    line-height: 1.4;
+    color: black;
+
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    transition: box-shadow 0.15s ease;
+}
+
+/* While dragging */
+
+.note.dragging {
+    cursor: grabbing;
+    z-index: 1000;
+    box-shadow: 5px 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+.notes::-webkit-scrollbar {
+    height: 6px;
+}
+
+.notes::-webkit-scrollbar-thumb {
+    background: #D6BD75;
+    border-radius: 10px;
+}
+
+.notes::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Individual resolution */
+
+/* Note layout */
+
+.note {
+    display: flex;
+    flex-direction: column;
+    min-height: 115px;
+}
+
+/* Posting date */
+
+.post-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    text-align: right;
+    margin-top: auto;
+    padding-top: 12px;
+    color: #555;
+}
+
+/* Name label adjusts to name length */
+
+.name-tag {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+
+    width: max-content;
+    min-width: 55px;
+    max-width: 150px;
+    padding: 3px 12px;
+
+    display: block;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    font-family: 'Momo Signature', cursive;
+    font-size: 13px;
+    font-weight: 400;
+
+    transform: rotate(5deg);
+}
+
+/* Popup background */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+/* Popup form */
+
+.modal-content {
+    background: #FFF1A8;
+    width: 100%;
+    max-width: 380px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.modal-content label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.modal-content input[type="text"],
+.modal-content textarea {
+    padding: 10px;
+    border: 1px solid #999;
+    background: white;
+    font-family: 'Momo Signature', cursive;
+    font-size: 15px;
+}
+
+.modal-content textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.modal-content input[type="color"] {
+    width: 55px;
+    height: 35px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+/* Form buttons */
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-buttons button {
+    padding: 9px 15px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Momo Signature', cursive;
+    font-size: 15px;
+}
+
+#cancelBtn {
+    background: #EBAAAA;
+}
+
+.pin-btn {
+    background: #A9E9A9;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .notes {
+        grid-template-columns: repeat(2, 130px);
+        justify-content: space-around;
     }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 350px) {
     .notes {
-        grid-template-columns: 1fr;
+        grid-template-columns: 130px;
+        justify-content: center;
+    }
+}
+
+
+/* Alternate name label colours */
+
+.note:nth-child(2) .name-tag {
+    background-color: #F28D9A;
+}
+
+.note:nth-child(3) .name-tag {
+    background-color: #8ED8F0;
+}
+
+.note:nth-child(4) .name-tag {
+    background-color: #8ED8F0;
+}
+
+.note:nth-child(5) .name-tag {
+    background-color: #8ED8F0;
+}
+
+
+/* =====================================
+   8. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .board {
+        padding: 25px 20px;
+    }
+
+    .notes {
+        grid-template-columns: repeat(2, 113px);
+        justify-content: space-around;
+        column-gap: 25px;
     }
 
     .heading h1 {
-        font-size: 32px;
+        font-size: 26px;
+    }
+
+    .heading h2 {
+        font-size: 34px;
+    }
+}
+
+
+@media (max-width: 350px) {
+
+    .notes {
+        grid-template-columns: 113px;
+        justify-content: center;
+    }
+
+    .heading h1 {
+        font-size: 21px;
     }
 }
