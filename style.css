@@ -617,3 +617,22 @@ body {
         width: 110px;
     }
 }
+
+/* Notes behind heading */
+
+.notes {
+    position: relative;
+    z-index: 2;
+}
+
+.heading,
+.controls {
+    position: relative;
+    z-index: 5;
+}
+
+/* Keep notes draggable */
+.note {
+    position: absolute;
+    pointer-events: auto;
+}
