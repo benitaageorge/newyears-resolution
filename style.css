@@ -636,3 +636,45 @@ body {
     position: absolute;
     pointer-events: auto;
 }
+
+/* COLOUR PALETTE */
+
+.color-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.color-options label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.color-palette {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.15);
+
+    background-color: var(--note-color);
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+}
+
+.color-option.selected {
+    outline: 2px solid #222;
+    outline-offset: 3px;
+}

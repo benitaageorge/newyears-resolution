@@ -29,7 +29,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const userNameInput = document.getElementById("userName");
     const resolutionInput = document.getElementById("resolutionText");
-    const noteColorInput = document.getElementById("noteColor");
+
+    // Colour palette
+    const colorOptions = document.querySelectorAll(".color-option");
+
+    let selectedColor = "#EBAAAA";
 
     let highestZ = 10;
 
@@ -41,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (
         !addBtn || !modal || !cancelBtn ||
         !form || !notes || !userNameInput ||
-        !resolutionInput || !noteColorInput
+        !resolutionInput || colorOptions.length === 0
     ) {
         console.error("One or more HTML elements are missing!");
         return;
@@ -49,7 +53,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 4. CURRENT DATE
+    // 4. COLOUR PALETTE
+    // =====================================
+
+    function resetColor() {
+
+        selectedColor = "#EBAAAA";
+
+        colorOptions.forEach(option => {
+
+            option.classList.remove("selected");
+
+            if (option.dataset.color === selectedColor) {
+                option.classList.add("selected");
+            }
+
+        });
+    }
+
+
+    colorOptions.forEach(option => {
+
+        option.addEventListener("click", () => {
+
+            colorOptions.forEach(btn => {
+                btn.classList.remove("selected");
+            });
+
+            option.classList.add("selected");
+
+            selectedColor = option.dataset.color;
+
+            console.log("Selected colour:", selectedColor);
+
+        });
+
+    });
+
+
+    // =====================================
+    // 5. CURRENT DATE
     // =====================================
 
     function updateDate() {
@@ -72,30 +115,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 5. MODAL CONTROLS
+    // 6. MODAL CONTROLS
     // =====================================
 
     addBtn.addEventListener("click", () => {
         modal.style.display = "flex";
     });
 
-    cancelBtn.addEventListener("click", () => {
+
+    function closeModal() {
+
         modal.style.display = "none";
+
         form.reset();
-    });
+
+        resetColor();
+    }
+
+
+    cancelBtn.addEventListener("click", closeModal);
+
 
     modal.addEventListener("click", (event) => {
 
         if (event.target === modal) {
-            modal.style.display = "none";
-            form.reset();
+            closeModal();
         }
 
     });
 
 
     // =====================================
-    // 6. RANDOM ROTATION
+    // 7. RANDOM ROTATION
     // =====================================
 
     function getRandomRotation() {
@@ -104,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 7. RANDOM POSITION
+    // 8. RANDOM POSITION
     // =====================================
 
     function getRandomPosition(note) {
@@ -127,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 8. SAVE NOTE POSITION
+    // 9. SAVE NOTE POSITION
     // =====================================
 
     async function saveNotePosition(note) {
@@ -160,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 9. MAKE NOTES DRAGGABLE
+    // 10. MAKE NOTES DRAGGABLE
     // =====================================
 
     function makeDraggable(note) {
@@ -249,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 10. CREATE A NOTE
+    // 11. CREATE A NOTE
     // =====================================
 
     function createNote(data) {
@@ -329,7 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 11. LOAD NOTES FROM SUPABASE
+    // 12. LOAD NOTES FROM SUPABASE
     // =====================================
 
     async function loadNotes() {
@@ -360,7 +411,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 12. ADD NEW RESOLUTION
+    // 13. ADD NEW RESOLUTION
     // =====================================
 
     form.addEventListener("submit", async (event) => {
@@ -371,7 +422,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const resolution = resolutionInput.value.trim();
 
-        const noteColor = noteColorInput.value;
+        const noteColor = selectedColor;
+
 
         if (!name || !resolution) {
 
@@ -450,18 +502,17 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("Resolution added successfully!");
 
 
-        // Close modal
-        modal.style.display = "none";
-
-        // Reset form
-        form.reset();
+        // Close modal and reset
+        closeModal();
 
     });
 
 
     // =====================================
-    // 13. INITIALIZE BOARD
+    // 14. INITIALIZE BOARD
     // =====================================
+
+    resetColor();
 
     loadNotes();
 
