@@ -215,6 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     function makeDraggable(note) {
+        if (window.matchMedia("(max-width: 600px)").matches) return;
 
         let isDragging = false;
 
