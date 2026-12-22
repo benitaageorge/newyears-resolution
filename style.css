@@ -658,3 +658,102 @@ body {
     text-align: right;
     color: #555;
 }
+
+/* =================================
+   PINBOARD AND DRAGGING
+================================= */
+
+.board {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+.notes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.note {
+    position: absolute;
+
+    width: 145px;
+    min-height: 125px;
+    height: auto;
+
+    padding: 24px 12px 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    pointer-events: auto;
+    cursor: grab;
+
+    touch-action: none;
+    user-select: none;
+
+    transform-origin: center center;
+
+    transition: box-shadow 0.15s ease;
+}
+
+/* Selected note */
+
+.note.dragging {
+    cursor: grabbing;
+    box-shadow: 5px 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* =================================
+   STAR ATTACHED TO NOTE
+================================= */
+
+.note-star {
+    position: absolute;
+
+    top: -17px;
+    right: 5px;
+
+    font-size: 30px;
+    line-height: 1;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.15));
+}
+
+/* =================================
+   RESOLUTION TEXT
+================================= */
+
+.note-text {
+    font-family: 'Momo Signature', cursive;
+    font-size: 14px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+    color: #000;
+}
+
+/* =================================
+   POSTING DATE
+================================= */
+
+.post-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+
+    text-align: right;
+
+    margin-top: auto;
+    padding-top: 12px;
+
+    color: #555;
+}
