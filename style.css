@@ -39,6 +39,7 @@ body {
 }
 
 .heading h1 {
+    padding-top: 90px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 34px;
     font-weight: 700;
@@ -193,7 +194,7 @@ body {
     background-color: #AFA0F4;
     border: none;
     padding: 5px 9px;
-    font-family: 'Momo Signature', cursive;
+    font-family: 'JetBrains Mono';
     font-size: 11px;
     color: #000;
     cursor: pointer;
@@ -215,37 +216,6 @@ body {
     width: 100%;
     min-height: 100vh;
     overflow: visible;
-}
-
-.notes {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    min-height: 100vh;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.note {
-    position: absolute;
-    width: 130px;
-    min-height: 115px;
-    height: auto;
-
-    display: flex;
-    flex-direction: column;
-
-    padding: 18px 10px 12px;
-
-    pointer-events: auto;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-}
-
-.note.dragging {
-    cursor: grabbing;
-    z-index: 1000;
 }
 
 
@@ -293,21 +263,39 @@ body {
 
 /* Free-position pinboard */
 
-.notes {
+
+/* =====================================
+   FREE-POSITION RESOLUTION BOARD
+===================================== */
+
+.board {
     position: relative;
     width: 100%;
-    min-height: calc(100vh - 250px);
+    min-height: 100vh;
     overflow: visible;
 }
 
-/* Sticky notes */
+.notes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+}
 
 .note {
     position: absolute;
-
     width: 130px;
-    min-height: 100px;
+    min-height: 115px;
     height: auto;
+
+    display: flex;
+    flex-direction: column;
 
     padding: 18px 10px 12px;
 
@@ -316,14 +304,13 @@ body {
     line-height: 1.4;
     color: black;
 
+    pointer-events: auto;
     cursor: grab;
-    user-select: none;
     touch-action: none;
+    user-select: none;
 
     transition: box-shadow 0.15s ease;
 }
-
-/* While dragging */
 
 .note.dragging {
     cursor: grabbing;
@@ -331,28 +318,16 @@ body {
     box-shadow: 5px 8px 15px rgba(0, 0, 0, 0.2);
 }
 
+/* Posting date */
 
-.notes::-webkit-scrollbar {
-    height: 6px;
-}
-
-.notes::-webkit-scrollbar-thumb {
-    background: #D6BD75;
-    border-radius: 10px;
-}
-
-.notes::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-/* Individual resolution */
-
-/* Note layout */
-
-.note {
-    display: flex;
-    flex-direction: column;
-    min-height: 115px;
+.post-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    text-align: right;
+    margin-top: auto;
+    padding-top: 12px;
+    color: #555;
 }
 
 /* Posting date */
@@ -369,19 +344,23 @@ body {
 
 /* Name label adjusts to name length */
 
+
 .name-tag {
     position: absolute;
     top: -10px;
     right: -12px;
 
-    width: max-content;
+    /* Automatically adjust to name length */
+    width: fit-content;
     min-width: 55px;
-    max-width: 150px;
-    padding: 3px 12px;
+    max-width: 180px;
 
-    display: block;
+    padding: 3px 14px;
+
+    display: inline-block;
+    white-space: nowrap;
+
     text-align: center;
-    overflow-wrap: anywhere;
 
     font-family: 'Momo Signature', cursive;
     font-size: 13px;
@@ -389,6 +368,7 @@ body {
 
     transform: rotate(5deg);
 }
+
 
 /* Popup background */
 
@@ -556,4 +536,125 @@ body {
     .heading h1 {
         font-size: 21px;
     }
+}
+
+/* =====================================
+   SCRAPBOOK-STYLE RESOLUTION NOTES
+===================================== */
+
+.notes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+}
+
+.note {
+    position: absolute;
+
+    width: 150px;
+    min-height: 125px;
+
+    padding: 24px 12px 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: 'Momo Signature', cursive;
+    font-size: 13px;
+    line-height: 1.4;
+
+    color: black;
+
+    pointer-events: auto;
+    cursor: grab;
+
+    touch-action: none;
+    user-select: none;
+
+    transform: rotate(var(--tilt, 0deg));
+
+    transition: box-shadow 0.2s ease;
+}
+
+/* Dragging */
+
+.note.dragging {
+    cursor: grabbing;
+    box-shadow: 5px 8px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+/* =====================================
+   STAR DECORATION
+===================================== */
+
+.note-star {
+    position: absolute;
+
+    top: -17px;
+    right: 20px;
+
+    font-size: 30px;
+    line-height: 1;
+
+    -webkit-text-stroke: 1px #B58B00;
+
+    filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.15));
+
+    pointer-events: none;
+}
+
+/* =====================================
+   NAME LABEL
+===================================== */
+
+.name-tag {
+    position: absolute;
+
+    top: -10px;
+    right: -12px;
+
+    width: fit-content;
+    min-width: 55px;
+    max-width: 180px;
+
+    padding: 3px 14px;
+
+    white-space: nowrap;
+    text-align: center;
+
+    background-color: #8ED8F0;
+
+    font-family: 'Momo Signature', cursive;
+    font-size: 13px;
+
+    transform: rotate(5deg);
+}
+
+/* =====================================
+   RESOLUTION TEXT
+===================================== */
+
+.note p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   POSTING DATE
+===================================== */
+
+.post-date {
+    margin-top: auto;
+    padding-top: 12px;
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+
+    text-align: right;
+    color: #555;
 }
