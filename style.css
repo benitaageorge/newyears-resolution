@@ -213,19 +213,22 @@ body {
    6. RESOLUTION BOARD
 ===================================== */
 
+
 .notes {
     position: relative;
 
     width: 100%;
-    min-height: 1000px;
     height: 1000px;
+    min-height: 1000px;
 
-    margin-top: 0;
+    /* Move the note area upwards */
+    top: -250px;
 
     overflow: visible;
     pointer-events: none;
 
-    z-index: 5;
+    /* Put notes above the heading */
+    z-index: 20;
 }
 
 
