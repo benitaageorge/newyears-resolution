@@ -1,312 +1,468 @@
 
+// =====================================
+// 1. SUPABASE CONNECTION
+// =====================================
+
+const SUPABASE_URL = "https://spdfgrysmcbiuuaplxam.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_sLD4EBRVQyzCfl8meGLUWg_RZDq_NUa";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+// =====================================
+// 2. WAIT FOR PAGE TO LOAD
+// =====================================
+
 document.addEventListener("DOMContentLoaded", () => {
 
+    // HTML elements
     const addBtn = document.getElementById("addBtn");
     const modal = document.getElementById("resolutionModal");
     const cancelBtn = document.getElementById("cancelBtn");
     const form = document.getElementById("resolutionForm");
     const notes = document.getElementById("notes");
 
+    const userNameInput = document.getElementById("userName");
+    const resolutionInput = document.getElementById("resolutionText");
+    const noteColorInput = document.getElementById("noteColor");
+
     let highestZ = 10;
 
 
     // =====================================
-    // 1. AUTOMATIC CURRENT DATE
+    // 3. CHECK HTML ELEMENTS
+    // =====================================
+
+    if (
+        !addBtn || !modal || !cancelBtn ||
+        !form || !notes || !userNameInput ||
+        !resolutionInput || !noteColorInput
+    ) {
+        console.error("One or more HTML elements are missing!");
+        return;
+    }
+
+
+    // =====================================
+    // 4. CURRENT DATE
     // =====================================
 
     function updateDate() {
 
         const dateElement = document.getElementById("currentDate");
 
-        const today = new Date();
-
-        dateElement.textContent = today.toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
-
+        if (dateElement) {
+            dateElement.textContent = new Date().toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+        }
     }
 
     updateDate();
-    setInterval(updateDate, 60000);
 
 
     // =====================================
-    // 2. OPEN AND CLOSE POPUP
+    // 5. MODAL CONTROLS
     // =====================================
 
     addBtn.addEventListener("click", () => {
-
-        modal.classList.add("active");
-
+        modal.style.display = "flex";
     });
 
-
     cancelBtn.addEventListener("click", () => {
-
-        modal.classList.remove("active");
+        modal.style.display = "none";
         form.reset();
+    });
+
+    modal.addEventListener("click", (event) => {
+
+        if (event.target === modal) {
+            modal.style.display = "none";
+            form.reset();
+        }
 
     });
 
 
     // =====================================
-    // 3. RANDOM ROTATION FOR EACH NOTE
+    // 6. RANDOM ROTATION
     // =====================================
 
     function getRandomRotation() {
-
-        // Random angle between -15 and +15 degrees
         return Math.random() * 30 - 15;
-
     }
 
 
     // =====================================
-    // 4. RANDOM INITIAL POSITION
+    // 7. RANDOM POSITION
     // =====================================
 
     function getRandomPosition(note) {
 
-        const board = document.querySelector(".board");
-
         const maxX = Math.max(
             0,
-            board.clientWidth - note.offsetWidth
+            notes.clientWidth - note.offsetWidth
         );
 
         const maxY = Math.max(
             0,
-            board.clientHeight - note.offsetHeight
+            notes.clientHeight - note.offsetHeight
         );
 
         return {
             x: Math.random() * maxX,
             y: Math.random() * maxY
         };
-
     }
 
 
     // =====================================
-    // 5. MAKE NOTES DRAGGABLE
+    // 8. SAVE NOTE POSITION
+    // =====================================
+
+    async function saveNotePosition(note) {
+
+        const x = note.offsetLeft;
+        const y = note.offsetTop;
+
+        console.log("Saving position:", x, y);
+
+        const { data, error } = await supabaseClient
+            .from("resolutions")
+            .update({
+                x_position: x,
+                y_position: y
+            })
+            .eq("id", note.dataset.id)
+            .select()
+            .single();
+
+        if (error) {
+
+            console.error("Error saving note position:", error);
+
+        } else {
+
+            console.log("Position saved successfully:", data);
+
+        }
+    }
+
+
+    // =====================================
+    // 9. MAKE NOTES DRAGGABLE
     // =====================================
 
     function makeDraggable(note) {
 
-        let offsetX = 0;
-        let offsetY = 0;
+        let isDragging = false;
+
+        let startMouseX = 0;
+        let startMouseY = 0;
+
+        let startNoteX = 0;
+        let startNoteY = 0;
+
 
         note.addEventListener("pointerdown", (event) => {
 
             if (event.button !== 0) return;
 
-            event.preventDefault();
+            isDragging = true;
 
-            const rect = note.getBoundingClientRect();
+            startMouseX = event.clientX;
+            startMouseY = event.clientY;
 
-            offsetX = event.clientX - rect.left;
-            offsetY = event.clientY - rect.top;
+            startNoteX = note.offsetLeft;
+            startNoteY = note.offsetTop;
 
-            // Bring selected note to the front
+            // Bring note to front
             highestZ++;
             note.style.zIndex = highestZ;
 
-            note.classList.add("dragging");
+            note.style.cursor = "grabbing";
 
             note.setPointerCapture(event.pointerId);
+
+            event.preventDefault();
 
         });
 
 
         note.addEventListener("pointermove", (event) => {
 
-            if (!note.classList.contains("dragging")) return;
+            if (!isDragging) return;
 
-            const boardRect = document
-                .querySelector(".board")
-                .getBoundingClientRect();
+            const deltaX = event.clientX - startMouseX;
+            const deltaY = event.clientY - startMouseY;
 
-            let x = event.clientX - boardRect.left - offsetX;
-            let y = event.clientY - boardRect.top - offsetY;
+            let newX = startNoteX + deltaX;
+            let newY = startNoteY + deltaY;
 
-            // Keep note within board boundaries
-            x = Math.max(
+            const maxX = Math.max(
                 0,
-                Math.min(x, boardRect.width - note.offsetWidth)
+                notes.clientWidth - note.offsetWidth
             );
 
-            y = Math.max(
+            const maxY = Math.max(
                 0,
-                Math.min(y, boardRect.height - note.offsetHeight)
+                notes.clientHeight - note.offsetHeight
             );
 
-            // Only change position.
-            // Do NOT change transform here.
-            note.style.left = `${x}px`;
-            note.style.top = `${y}px`;
+            newX = Math.max(0, Math.min(newX, maxX));
+            newY = Math.max(0, Math.min(newY, maxY));
+
+            note.style.left = `${newX}px`;
+            note.style.top = `${newY}px`;
 
         });
 
 
-        note.addEventListener("pointerup", () => {
+        async function stopDragging() {
 
-            note.classList.remove("dragging");
+            if (!isDragging) return;
 
-        });
+            isDragging = false;
+
+            note.style.cursor = "grab";
+
+            await saveNotePosition(note);
+
+        }
 
 
-        note.addEventListener("pointercancel", () => {
+        note.addEventListener("pointerup", stopDragging);
 
-            note.classList.remove("dragging");
-
-        });
+        note.addEventListener("pointercancel", stopDragging);
 
     }
 
 
     // =====================================
-    // 6. CREATE RESOLUTION NOTE
+    // 10. CREATE A NOTE
     // =====================================
 
-    form.addEventListener("submit", (event) => {
+    function createNote(data) {
 
-        event.preventDefault();
-
-        const name = document
-            .getElementById("userName")
-            .value.trim();
-
-        const resolution = document
-            .getElementById("resolutionText")
-            .value.trim();
-
-        const noteColor = document
-            .getElementById("noteColor")
-            .value;
-
-
-
-        if (!name || !resolution) {
-
-            alert("Please enter your name and resolution!");
-            return;
-
-        }
-
-
-        // Create note
         const note = document.createElement("article");
 
         note.classList.add("note");
 
-        note.style.backgroundColor = noteColor;
+        // Database ID
+        note.dataset.id = data.id;
 
+        // Background colour
+        note.style.backgroundColor = data.note_color || "#EBAAAA";
 
-        // =====================================
-        // 7. ASSIGN A NEW RANDOM ROTATION
-        // =====================================
-
-        const rotation = getRandomRotation();
+        // Rotation
+        const rotation = Number(data.rotation) || 0;
 
         note.style.transform = `rotate(${rotation}deg)`;
 
-
-        // =====================================
-        // 8. CREATE STAR
-        // =====================================
-
-        // CREATE STAR
-
+        // Star
         const star = document.createElement("span");
 
         star.classList.add("note-star");
-
         star.textContent = "★";
-
-        // Fixed golden yellow colour
         star.style.color = "#FFD700";
 
-        star.style.webkitTextFillColor = "#FFD700";
-        // CREATE PERSON'S NAME LABEL
-
-        const author = document.createElement("span");
+        // Author
+        const author = document.createElement("div");
 
         author.classList.add("note-author");
+        author.textContent = data.name;
 
-        author.textContent = name;
-        // =====================================
-        // 9. CREATE RESOLUTION TEXT
-        // =====================================
+        // Resolution
+        const resolution = document.createElement("p");
 
-        const noteText = document.createElement("p");
+        resolution.classList.add("note-text");
+        resolution.textContent = data.resolution;
 
-        noteText.classList.add("note-text");
+        // Date
+        const date = document.createElement("span");
 
-        noteText.textContent = resolution;
+        date.classList.add("post-date");
 
+        date.textContent = data.created_at
+            ? new Date(data.created_at).toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                }
+            )
+            : "";
 
-        // =====================================
-        // 10. CREATE POSTING DATE
-        // =====================================
-
-        const postDate = document.createElement("span");
-
-        postDate.classList.add("post-date");
-
-        const today = new Date();
-
-        postDate.textContent = today.toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-
-
-        // =====================================
-        // 11. ADD ELEMENTS TO NOTE
-        // =====================================
-
+        // Add elements
         note.appendChild(star);
         note.appendChild(author);
-        note.appendChild(noteText);
-        note.appendChild(postDate);
+        note.appendChild(resolution);
+        note.appendChild(date);
 
-
-        // =====================================
-        // 12. ADD NOTE TO BOARD
-        // =====================================
-
+        // Add to board
         notes.appendChild(note);
 
-        // Give each note a random starting position
-        const position = getRandomPosition(note);
+        // Restore saved position
+        note.style.left = `${Number(data.x_position) || 0}px`;
+        note.style.top = `${Number(data.y_position) || 0}px`;
 
-        note.style.left = `${position.x}px`;
-        note.style.top = `${position.y}px`;
-
-
-        // Set stacking order
+        // Stacking order
         highestZ++;
-
         note.style.zIndex = highestZ;
 
-
-        // Make note draggable
+        // Enable dragging
         makeDraggable(note);
 
+        return note;
+    }
 
-        // =====================================
-        // 13. CLOSE AND RESET FORM
-        // =====================================
 
-        modal.classList.remove("active");
+    // =====================================
+    // 11. LOAD NOTES FROM SUPABASE
+    // =====================================
 
+    async function loadNotes() {
+
+        console.log("Loading resolutions...");
+
+        const { data, error } = await supabaseClient
+            .from("resolutions")
+            .select("*")
+            .order("created_at", { ascending: true });
+
+        if (error) {
+
+            console.error("Error loading resolutions:", error);
+
+            return;
+        }
+
+        notes.innerHTML = "";
+
+        data.forEach((noteData) => {
+            createNote(noteData);
+        });
+
+        console.log("All resolutions loaded:", data.length);
+
+    }
+
+
+    // =====================================
+    // 12. ADD NEW RESOLUTION
+    // =====================================
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const name = userNameInput.value.trim();
+
+        const resolution = resolutionInput.value.trim();
+
+        const noteColor = noteColorInput.value;
+
+        if (!name || !resolution) {
+
+            alert("Please fill in all the fields!");
+
+            return;
+        }
+
+
+        // Create temporary note for measuring
+        const tempNote = document.createElement("article");
+
+        tempNote.classList.add("note");
+
+        tempNote.style.position = "absolute";
+        tempNote.style.visibility = "hidden";
+        tempNote.style.transform = "none";
+        tempNote.style.backgroundColor = noteColor;
+
+        const tempText = document.createElement("p");
+
+        tempText.classList.add("note-text");
+        tempText.textContent = resolution;
+
+        tempNote.appendChild(tempText);
+
+        notes.appendChild(tempNote);
+
+        const position = getRandomPosition(tempNote);
+
+        tempNote.remove();
+
+
+        // Prepare database data
+        const newResolution = {
+
+            name: name,
+
+            resolution: resolution,
+
+            note_color: noteColor,
+
+            x_position: position.x,
+
+            y_position: position.y,
+
+            rotation: getRandomRotation()
+
+        };
+
+
+        console.log("Adding resolution:", newResolution);
+
+
+        // Insert into Supabase
+        const { data, error } = await supabaseClient
+            .from("resolutions")
+            .insert([newResolution])
+            .select()
+            .single();
+
+
+        if (error) {
+
+            console.error("Error adding resolution:", error);
+
+            alert("Could not post resolution: " + error.message);
+
+            return;
+        }
+
+
+        // Create note on screen
+        createNote(data);
+
+        console.log("Resolution added successfully!");
+
+
+        // Close modal
+        modal.style.display = "none";
+
+        // Reset form
         form.reset();
 
-        console.log("Resolution successfully pinned!");
-
     });
+
+
+    // =====================================
+    // 13. INITIALIZE BOARD
+    // =====================================
+
+    loadNotes();
 
 });
