@@ -217,14 +217,25 @@ document.addEventListener("DOMContentLoaded", () => {
         // 8. CREATE STAR
         // =====================================
 
+        // CREATE STAR
+
         const star = document.createElement("span");
 
         star.classList.add("note-star");
 
         star.textContent = "★";
 
+        // Fixed golden yellow colour
+        star.style.color = "#FFD700";
 
+        star.style.webkitTextFillColor = "#FFD700";
+        // CREATE PERSON'S NAME LABEL
 
+        const author = document.createElement("span");
+
+        author.classList.add("note-author");
+
+        author.textContent = name;
         // =====================================
         // 9. CREATE RESOLUTION TEXT
         // =====================================
@@ -258,6 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // =====================================
 
         note.appendChild(star);
+        note.appendChild(author);
         note.appendChild(noteText);
         note.appendChild(postDate);
 
